@@ -1,0 +1,235 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.frc538",
+    "module": "leo",
+    "version": "2027.0.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "leo-2027.0.2.jar",
+          "url": "leo-2027.0.2.jar",
+          "size": 2087,
+          "sha512": "951441f5cce73eb00858b0c81f242490ce6f5912cbc53d1212260d39aeea2f870689867f1b8113c76f24fdbb6f94f35ebb6cf4d27d656e7085f2eaa54a223c30",
+          "sha256": "d5ebb60daef0a580d471ab7857f54ddcc6ecbc93a535b0a8b1b61eec857ea478",
+          "sha1": "ffd0fedcebcbb0dde156b07661ad4f5d9b71042e",
+          "md5": "6217ff1f6c8bdfae88fea479666f148a"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.wpilib.allwpilib",
+          "module": "allwpilib-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpilibj",
+          "module": "wpilibj-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpimath",
+          "module": "wpimath-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.ntcore",
+          "module": "ntcore-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.hal",
+          "module": "hal-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpinet",
+          "module": "wpinet-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiutil",
+          "module": "wpiutil-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiunits",
+          "module": "wpiunits-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.epilogue",
+          "module": "epilogue-runtime-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.datalog",
+          "module": "datalog-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.drivers",
+          "module": "drivers-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.fields",
+          "module": "fields-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.telemetry",
+          "module": "telemetry-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.tunables",
+          "module": "tunables-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib",
+          "module": "annotations-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "io.avaje",
+          "module": "avaje-jsonb",
+          "version": {
+            "requires": "3.16"
+          }
+        },
+        {
+          "group": "org.ejml",
+          "module": "ejml-java9module",
+          "version": {
+            "requires": "0.46.0"
+          }
+        },
+        {
+          "group": "us.hebi.quickbuf",
+          "module": "quickbuf-runtime",
+          "version": {
+            "requires": "1.4"
+          }
+        },
+        {
+          "group": "com.revrobotics.frc",
+          "module": "REVLib-java",
+          "version": {
+            "requires": "2027.0.0-beta-1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "leo-2027.0.2.jar",
+          "url": "leo-2027.0.2.jar",
+          "size": 2087,
+          "sha512": "951441f5cce73eb00858b0c81f242490ce6f5912cbc53d1212260d39aeea2f870689867f1b8113c76f24fdbb6f94f35ebb6cf4d27d656e7085f2eaa54a223c30",
+          "sha256": "d5ebb60daef0a580d471ab7857f54ddcc6ecbc93a535b0a8b1b61eec857ea478",
+          "sha1": "ffd0fedcebcbb0dde156b07661ad4f5d9b71042e",
+          "md5": "6217ff1f6c8bdfae88fea479666f148a"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "leo-2027.0.2-sources.jar",
+          "url": "leo-2027.0.2-sources.jar",
+          "size": 1753,
+          "sha512": "fd9e17b83eed1930b90eb7071c924e95655676056567f9eb609918aabad9be78463bfa65c2fdb988cefbc519ffbe60dc3e105e27c4c605dd7fc41f6eb0de77a4",
+          "sha256": "d528e172b68747dbb8ec27511e1db44d4a55d238163f2eef18002e17563633c3",
+          "sha1": "c292bf916c39736a2e0abd877dd4764b9a533d1c",
+          "md5": "b27a4697976c667151173b0291278c09"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "leo-2027.0.2-javadoc.jar",
+          "url": "leo-2027.0.2-javadoc.jar",
+          "size": 4153740,
+          "sha512": "4e79d842f16b2123719a0683b4172a88e37855d841109d34f0e8e19559a65a1cdcf53eeaebddc6bc9f8b36efbd16714b26cb8862bf357e41b914be7ef74933c6",
+          "sha256": "f25ad7173cfb1924a3fd0b130d68892d5e368b721971ac8bc6e41371a7ee0748",
+          "sha1": "63f76c86b17f125d1aa1670ab15ef1200e2fd3bb",
+          "md5": "3b9faba5bf91a8d11214e4dd54c9d7f8"
+        }
+      ]
+    }
+  ]
+}

@@ -1,27 +1,24 @@
 plugins {
     id 'maven-publish'
-    id "java"
+    id "java-library"
     id "application"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
     id 'com.diffplug.spotless' version '8.10.1'
 }
+
+group = "org.frc538"
+version = providers.gradleProperty("releaseVersion").getOrElse("0.0.0-SNAPSHOT")
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25
     targetCompatibility = JavaVersion.VERSION_25
 }
 
-if (project.hasProperty('projVersion')) {
-    project.version = project.projVersion
-} else {
-    project.version = '0.0.0'
-}
-
-// Define my targets (RoboRIO) and artifacts (deployable files)
+// Define my targets (Systemcore) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
 deploy {
     targets {
-        systemcore(getTargetTypeClass('SystemCore')) {
+        systemcore(getTargetTypeClass('Systemcore')) {
             artifacts {
                 wpilibJava(getArtifactTypeClass('WPILibJavaArtifact')) {
                 }
@@ -32,7 +29,6 @@ deploy {
 
 def deployArtifact = deploy.targets.systemcore.artifacts.wpilibJava
 wpi.java.runSimWithDebugJni = false
-def includeDesktopSupport = true
 
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.
@@ -76,28 +72,22 @@ tasks.withType(JavaCompile) {
 }
 
 java {
+    withSourcesJar()
     withJavadocJar()
 }
 
 publishing {
     publications {
-        mavenJava(MavenPublication) {
-            groupId = 'org.frc10101'
-            artifactId = 'womp'
-            version = project.version
-
+        library(MavenPublication) {
             from components.java
         }
     }
 
     repositories {
         maven {
-            name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/frc10101/womp"
-            credentials {
-                username = System.getenv("GITHUB_ACTOR")
-                password = System.getenv("GITHUB_TOKEN")
-            }
+            name = 'pages'
+            url = uri(providers.gradleProperty('repoDir')
+                    .getOrElse('build/repo'))
         }
     }
 }

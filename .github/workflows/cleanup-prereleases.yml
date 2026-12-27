@@ -1,0 +1,75 @@
+name: Clean up prerelease builds
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    if: github.event.pull_request.merged == true && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PATTERN: "*-pr${{ github.event.number }}.*"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Remove Maven files and reset history
+        run: |
+          cat > "$RUNNER_TEMP/clean.py" <<'EOF'
+          import fnmatch, hashlib, os, pathlib, shutil
+          import xml.etree.ElementTree as ET
+
+          pattern = os.environ["PATTERN"]
+          for meta in pathlib.Path("org/frc10101").glob("*/maven-metadata.xml"):
+              for folder in meta.parent.glob(pattern):
+                  if folder.is_dir():
+                      shutil.rmtree(folder)
+              tree = ET.parse(meta)
+              info = tree.find("versioning")
+              versions = info.find("versions")
+              for v in list(versions):
+                  if fnmatch.fnmatchcase(v.text, pattern):
+                      versions.remove(v)
+              left = [v.text for v in versions]
+              if not left:
+                  shutil.rmtree(meta.parent)
+                  continue
+              real = [v for v in left if "-pr." not in v]
+              for tag in ("latest", "release"):
+                  node = info.find(tag)
+                  if node is not None:
+                      node.text = (real or left)[-1]
+              tree.write(meta, encoding="UTF-8", xml_declaration=True)
+              for alg in ("md5", "sha1", "sha256", "sha512"):
+                  digest = hashlib.new(alg, meta.read_bytes()).hexdigest()
+                  pathlib.Path(f"{meta}.{alg}").write_text(digest)
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin gh-pages
+            git reset --hard FETCH_HEAD
+            old=$(git rev-parse HEAD)
+            python3 "$RUNNER_TEMP/clean.py"
+            git add -A
+            new=$(git commit-tree "$(git write-tree)" -m "Maven repository after PR ${{ github.event.number }}")
+            git push --force-with-lease="gh-pages:$old" origin "$new:refs/heads/gh-pages" && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Delete prereleases and tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release list --limit 1000 --json tagName --jq '.[].tagName' |
+          while read -r tag; do
+            if [[ "$tag" == $PATTERN ]]; then
+              gh release delete "$tag" --yes --cleanup-tag
+            fi
+          done

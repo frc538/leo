@@ -1,0 +1,84 @@
+name: Publish
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+
+    container: wpilib/systemcore-cross-ubuntu:2027-24.04
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Set safe directory
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Compile and run tests on robot code
+        run: ./gradlew build
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install GitVersion
+        uses: gittools/actions/gitversion/setup@v4.7.0
+        with:
+          versionSpec: 6.8.x
+    
+      - name: Determine Version
+        id: version_step
+        uses: gittools/actions/gitversion/execute@v4.7.0
+
+      - name: Set publish variables
+        env:
+          VERSION: ${{ github.event_name == 'pull_request' && format('{0}-pr{1}.{2}', env.majorMinorPatch, github.event.number, github.run_number) || env.majorMinorPatch }}
+        run: |
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Build and test
+        run: ./gradlew build -PreleaseVersion="$VERSION"
+
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+
+      - name: Publish
+        run: |
+          git -C gh-pages config user.name "github-actions[bot]"
+          git -C gh-pages config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git -C gh-pages fetch origin gh-pages
+            git -C gh-pages reset --hard FETCH_HEAD
+            ./gradlew publish -PreleaseVersion="$VERSION" -PrepoDir="$GITHUB_WORKSPACE/gh-pages"
+            git -C gh-pages add .
+            git -C gh-pages commit -m "Publish $VERSION"
+            git -C gh-pages push origin HEAD:gh-pages && exit 0
+            sleep 5
+          done
+          exit 1
+          echo "Published $VERSION"
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          target_commitish: ${{ github.event.pull_request.head.sha || github.sha }}
+          tag_name: ${{ env.VERSION }}
+          prerelease: ${{ github.event_name != 'push' }}
